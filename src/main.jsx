@@ -32,7 +32,7 @@ const router = createBrowserRouter([
       { path: "/Register", element: <Register /> },
       { path: "/Show", element: <Show /> },
       { path: "/Profile", element: <Profile /> },
-      {path: "/Show" , element: <Show/>}
+      {path: "/Show/:id" , element: <Show/>}
     ],
   },
 ]);

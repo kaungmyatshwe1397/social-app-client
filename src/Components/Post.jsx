@@ -16,7 +16,7 @@ import {
 import { useNavigate} from "react-router";
 
 
-export default function Post() {
+export default function Post({post}) {
     const navigate = useNavigate();
   return (
     <Card sx={{ mb: 2 }}>
@@ -24,14 +24,11 @@ export default function Post() {
 
         <Box sx={{ display: "flex", gap: 2 }}>
           <Avatar sx={{ width: 64, height: 64, bgcolor: green[500] }} />
-          <Box onClick={()=>navigate("/Show")} > 
-            <Typography>Alice</Typography>
-            <Typography color="success">a few seonnds ago</Typography>
+          <Box onClick={()=>navigate(`/show/${post.id}`)} > 
+            <Typography>{post.user.name}</Typography>
+            <Typography color="success">{post.createdAT}</Typography>
             <Typography sx={{ mt: 2 }} >
-              Lorem ipsum dolor sit amet consectetur adipisicing elit. Vitae,
-              sunt, sit, reiciendis architecto blanditiis culpa odit tempore est
-              atque fuga nulla quaerat? Dolor deleniti accusantium eos ipsa
-              soluta id labore.
+            {post.content}
             </Typography>
           </Box>
         </Box>
@@ -43,7 +40,7 @@ export default function Post() {
               <LikeIcon color="success" />
             </IconButton>
             <Button size="sm" variant="text">
-              10
+              0
             </Button>
           </ButtonGroup>
 
@@ -52,7 +49,7 @@ export default function Post() {
               <CommentIcon color="success" />
             </IconButton>
             <Button size="sm" variant="text">
-              3
+              {post.comments? post.comments.length : 0}
             </Button>
 
           </ButtonGroup>
